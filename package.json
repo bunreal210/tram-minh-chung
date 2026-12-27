@@ -2,18 +2,21 @@
   "name": "tram-minh-chung",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Trạm Minh Chứng (TMC) — YouthProof: Quản lý nộp ảnh minh chứng bài Thanh niên theo tuần",
   "scripts": {
-    "dev": "node server/index.js",
-    "dev:client": "vite",
-    "build": "vite build",
-    "start": "node server/index.js"
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "start:local-node": "node server/index.js"
   },
   "dependencies": {
     "archiver": "^7.0.1",
     "cookie-parser": "^1.4.7",
     "exceljs": "^4.4.0",
     "express": "^5.1.0",
+    "fflate": "^0.8.4",
+    "hono": "^5.0.6",
     "lucide-react": "^0.511.0",
     "multer": "^2.0.1",
     "qrcode": "^1.5.4",
@@ -23,7 +26,11 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.4.1",
-    "vite": "^6.3.5"
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "cf": "^1.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^7.3.8"
   }
 }

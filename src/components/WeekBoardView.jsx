@@ -166,10 +166,29 @@ export function WeekBoardView({
 
   function downloadQrPng() {
     if (!board?.qrDataUrl) return;
-    const a = document.createElement('a');
-    a.href = board.qrDataUrl;
-    a.download = `QR_${board.className}_${board.week.title.replace(/\s+/g, '_')}.png`;
-    a.click();
+    const fileName = `QR_${board.className}_${board.week.title.replace(/\s+/g, '_')}.png`;
+    if (board.qrDataUrl.startsWith('data:image/png')) {
+      const a = document.createElement('a');
+      a.href = board.qrDataUrl;
+      a.download = fileName;
+      a.click();
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, 720, 720);
+      ctx.drawImage(img, 0, 0, 720, 720);
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = fileName;
+      a.click();
+    };
+    img.src = board.qrDataUrl;
   }
 
   if (!weeks.length) {
