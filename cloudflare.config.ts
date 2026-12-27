@@ -26,7 +26,7 @@ export default defineConfig({
         name: "tram-minh-chung-uploads",
       }),
       TURNSTILE_SITEKEY: bindings.text("0x4AAAAAAHER-9l2idYj5-gI"),
-      TURNSTILE_HOSTNAMES: bindings.text("tram-minh-chung.pcv-vinhbun.workers.dev"),
+      TURNSTILE_HOSTNAMES: bindings.text("tramminhchung.pcv.io.vn,tram-minh-chung.pcv-vinhbun.workers.dev"),
     },
   },
 });
