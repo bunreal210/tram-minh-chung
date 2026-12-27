@@ -2,25 +2,34 @@ import { useState } from 'react';
 import { Lock } from 'lucide-react';
 import { api } from '../api';
 import { LogoMark } from './Icons';
+import { TurnstileWidget } from './TurnstileWidget';
 import { formatVnDateTime } from '../utils';
 
-export function LoginView({ onLoggedIn, weekContext, classNameHint }) {
+export function LoginView({ onLoggedIn, weekContext, classNameHint, turnstileSitekey = '' }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (turnstileSitekey && !turnstileToken) {
+      setError('Vui lòng hoàn thành bước xác thực chống bot trước khi đăng nhập.');
+      return;
+    }
     setLoading(true);
     setError('');
     try {
-      const res = await api.login(username.trim(), password);
+      const res = await api.login(username.trim(), password, turnstileToken);
       onLoggedIn(res);
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
+      setTurnstileToken('');
+      setTurnstileReset((k) => k + 1);
     }
   }
 
@@ -77,27 +86,31 @@ export function LoginView({ onLoggedIn, weekContext, classNameHint }) {
               className="input input-lg"
               type="password"
               autoComplete="current-password"
-              placeholder="Mặc định: ngày sinh DDMMYYYY"
+              placeholder="Nhập mật khẩu"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
           </label>
+
+          {turnstileSitekey && (
+            <TurnstileWidget
+              sitekey={turnstileSitekey}
+              action="login"
+              resetKey={turnstileReset}
+              onToken={setTurnstileToken}
+              onError={setError}
+            />
+          )}
 
           {error && <div className="field-error">{error}</div>}
 
           <button
             type="submit"
             className="btn btn-primary btn-lg"
-            disabled={loading || !username.trim() || !password}
+            disabled={loading || !username.trim() || !password || (Boolean(turnstileSitekey) && !turnstileToken)}
           >
             {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>
-
-          <div style={{ textAlign: 'center', fontSize: 12.5, color: 'var(--ink-muted)', marginTop: 4, lineHeight: 1.5 }}>
-            Cán bộ Đoàn mẫu: <strong>canbodoan</strong> / <strong>123456</strong>
-            <br />
-            Học sinh mẫu: <strong>hs02</strong> / ngày sinh <strong>24072009</strong>
-          </div>
         </form>
       </div>
     </div>

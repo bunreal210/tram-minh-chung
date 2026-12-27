@@ -27,6 +27,7 @@ import { LogoMark } from './Icons';
 import { Lightbox } from './Lightbox';
 import { ChangePasswordModal } from './ChangePasswordModal';
 import { ReceiptModal } from './ReceiptModal';
+import { TurnstileWidget } from './TurnstileWidget';
 import {
   compressImageToJpeg,
   formatCountdown,
@@ -44,6 +45,7 @@ export function MySubmissionsView({
   user,
   className,
   focusToken,
+  turnstileSitekey = '',
   embedded = false,
   onUserUpdated,
   onLogout,
@@ -75,6 +77,8 @@ export function MySubmissionsView({
   const [reqWeekId, setReqWeekId] = useState('');
   const [reqMsg, setReqMsg] = useState('');
   const [sendingReq, setSendingReq] = useState(false);
+  const [reqTurnstileToken, setReqTurnstileToken] = useState('');
+  const [reqTurnstileReset, setReqTurnstileReset] = useState(0);
 
   const fileInputRef = useRef(null);
 
@@ -225,12 +229,17 @@ export function MySubmissionsView({
   async function handleSendRequest(e) {
     e.preventDefault();
     if (!reqMsg.trim()) return;
+    if (turnstileSitekey && !reqTurnstileToken) {
+      notify('Vui lòng hoàn thành bước xác thực chống bot trước khi gửi yêu cầu.', 'error');
+      return;
+    }
     setSendingReq(true);
     try {
       await api.createRequest({
         type: reqType,
         weekId: reqType === 'info_fix' ? null : reqWeekId ? Number(reqWeekId) : null,
         message: reqMsg.trim(),
+        'cf-turnstile-response': reqTurnstileToken,
       });
       setReqMsg('');
       notify('Đã gửi yêu cầu đến Cán bộ Đoàn', 'success');
@@ -240,6 +249,8 @@ export function MySubmissionsView({
       notify(err.message, 'error');
     } finally {
       setSendingReq(false);
+      setReqTurnstileToken('');
+      setReqTurnstileReset((k) => k + 1);
     }
   }
 
@@ -874,7 +885,20 @@ export function MySubmissionsView({
                 value={reqMsg}
                 onChange={(e) => setReqMsg(e.target.value)}
               />
-              <button type="submit" className="btn btn-primary" disabled={sendingReq || !reqMsg.trim()}>
+              {turnstileSitekey && (
+                <TurnstileWidget
+                  sitekey={turnstileSitekey}
+                  action="request"
+                  resetKey={reqTurnstileReset}
+                  onToken={setReqTurnstileToken}
+                  onError={(msg) => notify(msg, 'error')}
+                />
+              )}
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={sendingReq || !reqMsg.trim() || (Boolean(turnstileSitekey) && !reqTurnstileToken)}
+              >
                 <Send size={15} /> {sendingReq ? 'Đang gửi...' : 'Gửi yêu cầu'}
               </button>
             </form>

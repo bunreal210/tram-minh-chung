@@ -7,7 +7,7 @@ import { MySubmissionsView } from './components/MySubmissionsView';
 
 function WorkspaceGate({ notify }) {
   const { token } = useParams();
-  const [auth, setAuth] = useState({ loading: true, authenticated: false, className: '', user: null });
+  const [auth, setAuth] = useState({ loading: true, authenticated: false, className: '', user: null, turnstileSitekey: '' });
   const [weekMeta, setWeekMeta] = useState(null);
   const [metaError, setMetaError] = useState('');
 
@@ -73,13 +73,15 @@ function WorkspaceGate({ notify }) {
       <LoginView
         weekContext={weekMeta}
         classNameHint={auth.className}
+        turnstileSitekey={auth.turnstileSitekey}
         onLoggedIn={(res) => {
-          setAuth({
+          setAuth((prev) => ({
             loading: false,
             authenticated: true,
             className: res.className,
             user: res.user,
-          });
+            turnstileSitekey: prev.turnstileSitekey,
+          }));
         }}
       />
     );
@@ -92,6 +94,7 @@ function WorkspaceGate({ notify }) {
         user={auth.user}
         className={auth.className}
         initialToken={token || ''}
+        turnstileSitekey={auth.turnstileSitekey}
         onClassNameUpdated={(nextName) => setAuth((prev) => ({ ...prev, className: nextName }))}
         onUserUpdated={(nextUser) => setAuth((prev) => ({ ...prev, user: nextUser }))}
         onLogout={handleLogout}
@@ -105,6 +108,7 @@ function WorkspaceGate({ notify }) {
       user={auth.user}
       className={auth.className}
       focusToken={token || ''}
+      turnstileSitekey={auth.turnstileSitekey}
       onUserUpdated={(nextUser) => setAuth((prev) => ({ ...prev, user: nextUser }))}
       onLogout={handleLogout}
       notify={notify}

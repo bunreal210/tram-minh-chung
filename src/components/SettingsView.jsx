@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Globe, KeyRound, Save, ShieldCheck } from 'lucide-react';
+import { KeyRound, Save, ShieldCheck } from 'lucide-react';
 import { api } from '../api';
 
 export function SettingsView({ className: initialClassName, user, onClassNameUpdated, onUserUpdated, notify }) {
@@ -55,7 +55,7 @@ export function SettingsView({ className: initialClassName, user, onClassNameUpd
           Cài đặt lớp
         </h1>
         <p style={{ margin: '3px 0 0', fontSize: 14, color: 'var(--ink-secondary)' }}>
-          Quản lý tên lớp, mật khẩu tài khoản Cán bộ Đoàn của bạn và hướng dẫn mở link cho lớp.
+          Quản lý tên lớp và mật khẩu tài khoản Cán bộ Đoàn của bạn.
         </p>
       </div>
 
@@ -129,31 +129,6 @@ export function SettingsView({ className: initialClassName, user, onClassNameUpd
             </button>
           </div>
         </form>
-      </div>
-
-      <div className="panel panel-pad" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 15.5 }}>
-          <Globe size={17} color="var(--brand)" /> Mở link ra internet cho điện thoại học sinh
-        </div>
-        <p style={{ margin: 0, fontSize: 14, color: 'var(--ink-secondary)' }}>
-          Khi chạy trên máy tính (cổng 3000), có thể mở nhanh bằng Cloudflare Tunnel để cả lớp truy cập từ điện thoại:
-        </p>
-        <pre
-          style={{
-            margin: 0,
-            padding: '10px 14px',
-            background: '#0f1b2d',
-            color: '#e2e8f0',
-            borderRadius: 'var(--radius-md)',
-            fontSize: 13,
-            overflowX: 'auto',
-          }}
-        >
-          cloudflared tunnel --url http://localhost:3000
-        </pre>
-        <p style={{ margin: 0, fontSize: 13, color: 'var(--ink-muted)' }}>
-          Mở trang quản trị bằng đường dẫn HTTPS mà Cloudflare cấp để mã QR và link <code>/nop/...</code> tự dùng địa chỉ internet đó.
-        </p>
       </div>
     </div>
   );

@@ -46,6 +46,50 @@ export interface Env {
   DB: D1Database;
   R2: R2Bucket;
   ASSETS?: Fetcher;
+  TURNSTILE_SECRET?: string;
+  TURNSTILE_SITEKEY?: string;
+  TURNSTILE_HOSTNAMES?: string;
+}
+
+async function verifyTurnstile(env: Env, token: unknown, expectedAction: string, clientIp: string): Promise<boolean> {
+  const secret = env.TURNSTILE_SECRET;
+  const expectedHostnames = new Set(
+    (env.TURNSTILE_HOSTNAMES ?? '')
+      .split(',')
+      .map((hostname) => hostname.trim())
+      .filter(Boolean)
+  );
+
+  if (!secret || typeof token !== 'string' || token.length === 0 || token.length > 2048 || expectedHostnames.size === 0) {
+    return false;
+  }
+
+  let result: { success?: boolean; action?: string; hostname?: string };
+  try {
+    const body = new URLSearchParams({
+      secret,
+      response: token,
+    });
+    if (clientIp) body.set('remoteip', clientIp);
+
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(10_000),
+      body,
+    });
+    if (!r.ok) return false;
+    result = (await r.json()) as { success?: boolean; action?: string; hostname?: string };
+  } catch {
+    return false;
+  }
+
+  return Boolean(
+    result.success === true &&
+      result.action === expectedAction &&
+      typeof result.hostname === 'string' &&
+      expectedHostnames.has(result.hostname)
+  );
 }
 
 type Variables = {
@@ -651,9 +695,10 @@ function xlsxResponse(bytes: Uint8Array, filename: string): Response {
 
 app.get('/api/auth/me', async (c) => {
   const cfg = await getClassConfig(c.env.DB);
+  const turnstileSitekey = c.env.TURNSTILE_SITEKEY || '';
   const user = await getAuthenticatedUser(c);
   if (!user || user.status === 'inactive') {
-    return c.json({ authenticated: false, className: cfg.className });
+    return c.json({ authenticated: false, className: cfg.className, turnstileSitekey });
   }
   let pendingRequestsCount = 0;
   if (user.role === 'officer') {
@@ -663,6 +708,7 @@ app.get('/api/auth/me', async (c) => {
   return c.json({
     authenticated: true,
     className: cfg.className,
+    turnstileSitekey,
     user: toPublicUser(user),
     pendingRequestsCount,
   });
@@ -670,6 +716,11 @@ app.get('/api/auth/me', async (c) => {
 
 app.post('/api/auth/login', async (c) => {
   const body = await c.req.json().catch(() => ({}));
+  const clientIp = c.req.header('cf-connecting-ip') || '';
+  const turnstileOk = await verifyTurnstile(c.env, body['cf-turnstile-response'], 'login', clientIp);
+  if (!turnstileOk) {
+    return c.json({ error: 'Xác thực chống bot chưa hợp lệ hoặc đã hết hạn. Vui lòng thử lại.' }, 403);
+  }
   const cleanUser = sanitizeUsername(body.username);
   const password = String(body.password || '');
   if (!cleanUser || !password) return c.json({ error: 'Vui lòng nhập tên đăng nhập và mật khẩu.' }, 400);
@@ -948,6 +999,11 @@ app.get('/api/me/requests', requireAuth, async (c) => {
 app.post('/api/me/requests', requireAuth, async (c) => {
   const user = c.get('user');
   const body = await c.req.json().catch(() => ({}));
+  const clientIp = c.req.header('cf-connecting-ip') || '';
+  const turnstileOk = await verifyTurnstile(c.env, body['cf-turnstile-response'], 'request', clientIp);
+  if (!turnstileOk) {
+    return c.json({ error: 'Xác thực chống bot chưa hợp lệ hoặc đã hết hạn. Vui lòng thử lại.' }, 403);
+  }
   const type = ['extension', 'info_fix', 'other'].includes(body.type) ? body.type : 'other';
   const message = String(body.message || '').trim().slice(0, 600);
   const weekId = body.weekId ? Number(body.weekId) : null;

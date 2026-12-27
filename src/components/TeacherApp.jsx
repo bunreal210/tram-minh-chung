@@ -20,7 +20,7 @@ import { SettingsView } from './SettingsView';
 import { WeekModal } from './WeekModal';
 import { StudentProfileDrawer } from './StudentProfileDrawer';
 
-export function TeacherApp({ user, className, initialToken, onClassNameUpdated, onUserUpdated, onLogout, notify }) {
+export function TeacherApp({ user, className, initialToken, turnstileSitekey = '', onClassNameUpdated, onUserUpdated, onLogout, notify }) {
   const [tab, setTab] = useState(initialToken ? 'mine' : 'board'); // board | stats | roster | mine | settings
   const [weeks, setWeeks] = useState([]);
   const [selectedWeekId, setSelectedWeekId] = useState(null);
@@ -294,6 +294,7 @@ export function TeacherApp({ user, className, initialToken, onClassNameUpdated, 
             user={user}
             className={className}
             focusToken={initialToken}
+            turnstileSitekey={turnstileSitekey}
             embedded
             onUserUpdated={onUserUpdated}
             onSubmitted={handleRefreshAll}

@@ -24,10 +24,10 @@ async function request(url, options = {}) {
 export const api = {
   // Auth
   me: () => request('/api/auth/me'),
-  login: (username, password) =>
+  login: (username, password, turnstileToken = '') =>
     request('/api/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ username, password }),
+      body: JSON.stringify({ username, password, 'cf-turnstile-response': turnstileToken }),
     }),
   logout: () => request('/api/auth/logout', { method: 'POST' }),
   changeMyPassword: (currentPassword, newPassword) =>
