@@ -126,7 +126,7 @@ export function TeacherApp({ user, className, initialToken, turnstileSitekey = '
             <LogoMark size={44} />
             <div className="brand-text">
               <span className="brand-title">
-                Trạm Minh Chứng <span className="brand-abbr">TMC</span>
+                Minh chứng thi trực tuyến
               </span>
               <span className="brand-sub">Lớp {className} · Cán bộ Đoàn</span>
             </div>

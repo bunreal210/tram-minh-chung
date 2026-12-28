@@ -1007,10 +1007,10 @@ export function MySubmissionsView({
           <div style={{ display: 'flex', alignItems: 'center', gap: 11, minWidth: 0 }}>
             <LogoMark size={46} />
             <div className="student-header-text">
-              <h1 style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                Trạm Minh Chứng <span className="brand-abbr">TMC</span>
+              <h1 style={{ fontSize: 16 }}>
+                Minh chứng thi trực tuyến
               </h1>
-              <p>Lớp {className} · YouthProof</p>
+              <p>Lớp {className}</p>
             </div>
           </div>
           <button type="button" className="btn btn-sm btn-ghost" onClick={onLogout} title="Đăng xuất">

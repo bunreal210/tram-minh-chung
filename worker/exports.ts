@@ -25,7 +25,7 @@ export async function buildExcelReport({
   stats: any;
 }): Promise<Uint8Array> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Trạm Minh Chứng (TMC)';
+  wb.creator = 'Minh chứng thi trực tuyến';
   wb.created = new Date();
 
   const ws = wb.addWorksheet('Báo cáo nộp bài', {
@@ -174,7 +174,7 @@ export async function buildSummaryExcelReport({
   overall: any;
 }): Promise<Uint8Array> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Trạm Minh Chứng (TMC)';
+  wb.creator = 'Minh chứng thi trực tuyến';
   wb.created = new Date();
 
   const ws = wb.addWorksheet('Tổng hợp nhiều đợt', {
@@ -327,7 +327,7 @@ export async function buildAccountsExcel({
   students: any[];
 }): Promise<Uint8Array> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Trạm Minh Chứng (TMC)';
+  wb.creator = 'Minh chứng thi trực tuyến';
   const ws = wb.addWorksheet('Tài khoản lớp');
   ws.columns = [
     { key: 'stt', width: 8 },
@@ -411,7 +411,7 @@ export async function buildCredentialsExcel({
   titleText?: string;
 }): Promise<Uint8Array> {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Trạm Minh Chứng (TMC)';
+  wb.creator = 'Minh chứng thi trực tuyến';
   wb.created = new Date();
   const ws = wb.addWorksheet('Tài khoản & Mật khẩu');
 

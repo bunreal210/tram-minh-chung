@@ -1,10 +1,10 @@
-# Trạm Minh Chứng (TMC) — YouthProof
+# Minh chứng thi trực tuyến
 
 Ứng dụng web quản lý nộp ảnh minh chứng bài Thanh niên theo tuần với **tài khoản riêng cho từng học sinh**, phân quyền **2 cấp (Cán bộ Đoàn và Học sinh)**, kèm **ngày tháng năm sinh** phân biệt trùng họ tên, **cảnh báo ảnh trùng (SHA-256)**, **ảnh mẫu chụp đúng**, **biên nhận nộp bài PNG** và **thống kê tổng hợp nhiều đợt**.
 
 ## Bản chạy trực tuyến (Cloudflare)
 
-- **URL:** https://tram-minh-chung.pcv-vinhbun.workers.dev
+- **URL:** https://minhchungthi.pcv.io.vn
 - **Hạ tầng:** 100% Cloudflare Serverless
   - **Workers + Workers Static Assets**: phục vụ giao diện React và API (Hono) trên cùng 1 domain HTTPS.
   - **Cloudflare D1**: `tram-minh-chung-db` (SQLite quản lý trên edge).

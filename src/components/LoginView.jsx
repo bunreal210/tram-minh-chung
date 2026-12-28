@@ -38,10 +38,7 @@ export function LoginView({ onLoggedIn, weekContext, classNameHint, turnstileSit
       <div className="login-card">
         <div className="login-head">
           <LogoMark size={96} />
-          <h1 style={{ marginTop: 2 }}>{weekContext ? weekContext.title : 'Trạm Minh Chứng'}</h1>
-          <p style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--brand)', marginTop: -6, letterSpacing: '0.02em' }}>
-            TMC · YouthProof
-          </p>
+          <h1 style={{ marginTop: 2 }}>{weekContext ? weekContext.title : 'Minh chứng thi trực tuyến'}</h1>
           <p>
             {weekContext
               ? `Lớp ${classNameHint || ''}${weekContext.deadline ? ` · Hạn ${formatVnDateTime(weekContext.deadline)}` : ''}`

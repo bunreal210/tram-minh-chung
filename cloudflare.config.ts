@@ -5,6 +5,7 @@ export default defineConfig({
   worker: {
     name: "tram-minh-chung",
     entrypoint: "./worker/index.ts",
+    domains: ["minhchungthi.pcv.io.vn", "tramminhchung.pcv.io.vn"],
     compatibilityDate: "2026-12-27",
     compatibilityFlags: ["nodejs_compat"],
     assets: {
@@ -26,7 +27,7 @@ export default defineConfig({
         name: "tram-minh-chung-uploads",
       }),
       TURNSTILE_SITEKEY: bindings.text("0x4AAAAAAHER-9l2idYj5-gI"),
-      TURNSTILE_HOSTNAMES: bindings.text("tramminhchung.pcv.io.vn,tram-minh-chung.pcv-vinhbun.workers.dev"),
+      TURNSTILE_HOSTNAMES: bindings.text("minhchungthi.pcv.io.vn,tramminhchung.pcv.io.vn,tram-minh-chung.pcv-vinhbun.workers.dev"),
     },
   },
 });

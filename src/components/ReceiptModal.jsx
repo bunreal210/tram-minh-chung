@@ -55,7 +55,7 @@ export function ReceiptModal({ className, user, weekTitle, submission, onClose }
     ctx.fillText('BIÊN NHẬN NỘP MINH CHỨNG', 380, 96);
     ctx.font = '500 18px "Be Vietnam Pro", Arial, sans-serif';
     ctx.fillStyle = '#DCEBFF';
-    ctx.fillText(`Trạm Minh Chứng (TMC) · YouthProof · Lớp ${className}`, 380, 130);
+    ctx.fillText(`Minh chứng thi trực tuyến · Lớp ${className}`, 380, 130);
 
     // Green badge
     ctx.fillStyle = '#E8F6EE';
